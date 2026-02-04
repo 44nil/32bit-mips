@@ -1,0 +1,173 @@
+TEST1
+
+addi $1, $0, 10
+addi $2, $0, 20
+add $3, $1, $2
+sub $4, $2, $1
+sw $3, 100($0)
+lw $5, 100($0)
+
+TEST2
+
+# Test Assembly
+addi $1, $0, 8
+addi $2, $0, 20
+sw $1, 4($0)
+add $3, $1, $2
+lw $1, 4($0)
+sub $4, $3, $1
+bne $1, $2, label
+j end
+label:
+sub $5, $2, $1
+end:
+
+TEST3
+
+addi $1, $0, 0
+addi $2, $0, 5
+addi $3, $0, 0 
+loop:
+lw $4, 0($1)         
+add $3, $3, $4
+addi $1, $1, 1      
+sub $5, $1, $2       
+beq $5, $0, end      
+j loop               
+end:
+sw $3, 0($0) 
+
+TEST 4
+
+addi $1, $0, 10
+addi $2, $0, 20 
+jal sum_function       
+sw $3, 0($0)
+end: 
+j end                 
+sum_function:
+add $3, $1, $2        
+jr $31                
+  
+TEST 5
+
+addi $1, $0, 8
+sll $2, $1, 1
+srl $3, $1, 1
+add $4, $2, $3 
+
+TEST ( ilk sunum )
+
+addi $5, $6, 6
+addi $6, $9, 5
+addi $8, $0, 60
+
+loop:
+beq $6, $5, End
+addi $6, $9, 6
+slt $9, $6, $8
+bne $9, $0, Next2
+j loop
+
+main:
+sw $5, 9($5)
+sw $6, 99($6)
+add $9, $10, $0
+beq $9, $0, Next
+
+Next:
+sub $10, $9, $10
+lw $9, 0($6)
+lw $10, 0($5)
+bne $9, $10, Next2
+
+Next2:
+addi $9, $0, 0
+beq $9, $0, Next3 
+
+Next3:
+sw $9, 0($5)
+and $9, $10, $10
+or $5, $10, $9
+
+
+hocanın istediği kod (yeni format)
+
+addi a1, a2, 6
+addi a2, t1, 5
+addi t0, zero, 60
+
+loop:
+beq a2, a1, end
+addi a2, t1, 6
+slt t1, a2, t0
+bne t1, zero, Next2 
+j loop
+main:
+sw a1, 9(a1)
+sw a2, 99(a2)
+add t1, t2, zero
+beq t1, zero, Next
+
+Next:
+sub t2, t1, t2
+lw t1, 0(a2)
+lw t2, 0(a1)
+bne t1, t2, Next2
+
+Next2:
+addi t1, zero, 0
+beq t1, zero, Next3
+
+Next3:
+sw t1, 0(a1)
+and t1, t2, t2
+or a1, t2, t1
+
+
+TEST1 ( Yeni format )
+
+addi r1, r0, 10
+addi r2, r0, 20
+add r3, r1, r2
+sub r4, r2, r1
+sw r3, 100(r0)
+lw r5, 100(r0)
+
+TEST2 ( Yeni Format )
+
+addi r1, r0, 8
+addi r2, r0, 20
+sw r1, 4(r0)
+add r3, r1, r2
+lw r1, 4(r0)
+sub r4, r3, r1
+bne r1, r2, label
+j end
+label:
+sub r5, r2, r1
+end:
+
+TEST3 ( Yeni Format)
+
+addi r1, r0, 8
+sll r2, r1, 1
+srl r3, r1, 1
+add r4, r2, r3
+
+TEST4 ( Yeni Format )
+
+addi r1, r0, 10
+addi r2, r0, 20 
+jal sum_function       
+sw r3, 0(r0)
+end: 
+j end                 
+sum_function:
+add r3, r1, r2        
+jr r31                
+
+
+
+
+
